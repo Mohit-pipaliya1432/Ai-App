@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NEXORA AI — Your personal intelligence layer. Chat, code, research, and create with the most advanced AI assistant."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f1117" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='logo.png') }}"
+    />
+    <title>NEXORA AI — Intelligence Redefined</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <defs>
+        <linearGradient
+          id="grad-avatar"
+          x1="6"
+          y1="2"
+          x2="14"
+          y2="12"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#3B82F6" />
+          <stop offset="1" stop-color="#8B5CF6" />
+        </linearGradient>
+        <!-- Sidebar logo outer hex gradient -->
+        <linearGradient
+          id="grad-hex-stroke"
+          x1="4"
+          y1="2"
+          x2="36"
+          y2="38"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#3B82F6" />
+          <stop offset="1" stop-color="#8B5CF6" />
+        </linearGradient>
+        <linearGradient
+          id="grad-hex-fill"
+          x1="10"
+          y1="8"
+          x2="30"
+          y2="30"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#22D3EE" />
+          <stop offset="1" stop-color="#3B82F6" />
+        </linearGradient>
+        <linearGradient
+          id="grad-model"
+          x1="2"
+          y1="1"
+          x2="14"
+          y2="15"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#3B82F6" />
+          <stop offset="1" stop-color="#8B5CF6" />
+        </linearGradient>
+        <linearGradient
+          id="grad-load"
+          x1="6"
+          y1="3"
+          x2="54"
+          y2="57"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#3B82F6" />
+          <stop offset="1" stop-color="#8B5CF6" />
+        </linearGradient>
+        <symbol id="icon-copy" viewBox="0 0 16 16">
+          <rect
+            x="6"
+            y="2"
+            width="8"
+            height="10"
+            rx="1.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            fill="none"
+          />
+          <rect
+            x="2"
+            y="5"
+            width="8"
+            height="10"
+            rx="1.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="icon-regenerate" viewBox="0 0 16 16">
+          <path
+            d="M2 8C2 4.7 4.7 2 8 2C10.3 2 12.3 3.2 13.4 5M14 8C14 11.3 11.3 14 8 14C5.7 14 3.7 12.8 2.6 11"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <path
+            d="M14 2V5H11"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+          <path
+            d="M2 14V11H5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="icon-copy-sm" viewBox="0 0 14 14">
+          <rect
+            x="5"
+            y="1"
+            width="8"
+            height="9"
+            rx="1.5"
+            stroke="currentColor"
+            stroke-width="1.1"
+            fill="none"
+          />
+          <rect
+            x="1"
+            y="4"
+            width="8"
+            height="9"
+            rx="1.5"
+            stroke="currentColor"
+            stroke-width="1.1"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="icon-ai-avatar" viewBox="0 0 20 20">
+          <path
+            d="M10 2L14 5.5V9L10 12L6 9V5.5L10 2Z"
+            fill="url(#grad-avatar)"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <canvas id="particleCanvas" aria-hidden="true"></canvas>
+      <div class="grid-overlay"></div>
+    </div>
+    <div
+      class="app-shell"
+      role="application"
+      aria-label="NEXORA AI chat application"
+    >
+      <aside class="sidebar" id="sidebar" aria-label="Application sidebar">
+        <header class="sidebar-brand">
+          <div class="logo-mark" role="img" aria-label="NEXORA AI logo">
+            <div class="logo-hex">
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M20 2L36 11V29L20 38L4 29V11L20 2Z"
+                  stroke="url(#grad-hex-stroke)"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M20 8L30 13.5V25L20 30.5L10 25V13.5L20 8Z"
+                  fill="url(#grad-hex-fill)"
+                  opacity="0.3"
+                />
+                <circle cx="20" cy="20" r="4" fill="url(#grad-hex-stroke)" />
+                <path
+                  d="M20 10V16M20 24V30M10 15L15 18M25 22L30 25M10 25L15 22M25 18L30 15"
+                  stroke="url(#grad-hex-stroke)"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="brand-text" aria-hidden="true">
+            <span class="brand-name">NEXORA</span>
+            <span class="brand-suffix">AI</span>
+          </div>
+          <button
+            type="button"
+            class="sidebar-collapse-btn"
+            id="sidebarToggle"
+            aria-label="Toggle sidebar"
+            aria-expanded="true"
+            aria-controls="sidebar"
+          >
+            <span class="collapse-icon" aria-hidden="true">◀</span>
+          </button>
+        </header>
+        <button
+          type="button"
+          class="new-chat-btn"
+          aria-label="Start a new conversation"
+        >
+          <span class="new-chat-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M10 4V16M4 10H16"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="new-chat-label">New Conversation</span>
+          <kbd
+            class="new-chat-shortcut"
+            aria-label="Keyboard shortcut: Command N"
+            >⌘N</kbd
+          >
+        </button>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <div class="nav-section">
+            <p class="nav-section-label" aria-hidden="true">WORKSPACE</p>
+            <ul class="nav-list" role="list">
+              <li class="nav-item active" role="listitem">
+                <a href="#" class="nav-link" aria-current="page">
+                  <span class="nav-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M3 8.5L10 3L17 8.5V17H13V12H7V17H3V8.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="nav-label">Home</span>
+                  <span class="nav-indicator" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li class="nav-item" role="listitem">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M10 2C6.7 2 4 4.7 4 8C4 10.4 5.4 12.5 7.4 13.5L7 17H10H13L12.6 13.5C14.6 12.5 16 10.4 16 8C16 4.7 13.3 2 10 2Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M7 17H13"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="nav-label">Memory</span>
+                  <span class="nav-badge" aria-label="24 memories">24</span>
+                </a>
+              </li>
+              <li class="nav-item" role="listitem">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect
+                        x="3"
+                        y="3"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="11"
+                        y="3"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="3"
+                        y="11"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="11"
+                        y="11"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                    </svg>
+                  </span>
+                  <span class="nav-label">Projects</span>
+
+                  <span class="nav-badge" aria-label="3 projects">3</span>
+                </a>
+              </li>
+              <li class="nav-item" role="listitem">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="9"
+                        cy="9"
+                        r="5.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M16 16L13 13"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="nav-label">Web Search</span>
+                  <span class="nav-live-dot" aria-hidden="true"></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-section">
+            <p class="nav-section-label" aria-hidden="true">SYSTEM</p>
+            <ul class="nav-list" role="list">
+              <li class="nav-item" role="listitem">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="10"
+                        cy="10"
+                        r="2.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M10 2V4M10 16V18M2 10H4M16 10H18M4.22 4.22L5.64 5.64M14.36 14.36L15.78 15.78M15.78 4.22L14.36 5.64M5.64 14.36L4.22 15.78"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="nav-label">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <nav class="recent-chats" aria-label="Recent conversations">
+          <p class="nav-section-label" aria-hidden="true">RECENT</p>
+          <ul class="recent-list" role="list">
+            <li class="recent-item" role="listitem">
+              <a href="#" class="recent-link">
+                <span
+                  class="recent-dot"
+                  data-color="#3b82f6"
+                  style="--dot-color: #3b82f6"
+                  aria-hidden="true"
+                ></span>
+                <span class="recent-title"
+                  >Quantum computing thesis review</span
+                >
+                <time class="recent-time" datetime="2026-07-01T10:40">2m</time>
+              </a>
+            </li>
+            <li class="recent-item" role="listitem">
+              <a href="#" class="recent-link">
+                <span
+                  class="recent-dot"
+                  data-color="#8b5cf6"
+                  style="--dot-color: #8b5cf6"
+                  aria-hidden="true"
+                ></span>
+                <span class="recent-title">Build a SaaS landing page</span>
+                <time class="recent-time" datetime="2026-07-01T09:42">1h</time>
+              </a>
+            </li>
+            <li class="recent-item" role="listitem">
+              <a href="#" class="recent-link">
+                <span
+                  class="recent-dot"
+                  data-color="#22d3ee"
+                  style="--dot-color: #22d3ee"
+                  aria-hidden="true"
+                ></span>
+                <span class="recent-title"
+                  >Explain neural attention mechanisms</span
+                >
+                <time class="recent-time" datetime="2026-07-01T07:42">3h</time>
+              </a>
+            </li>
+            <li class="recent-item" role="listitem">
+              <a href="#" class="recent-link">
+                <span
+                  class="recent-dot"
+                  data-color="#22c55e"
+                  style="--dot-color: #22c55e"
+                  aria-hidden="true"
+                ></span>
+                <span class="recent-title">Python async optimisation</span>
+                <time class="recent-time" datetime="2026-06-30">Yesterday</time>
+              </a>
+            </li>
+            <li class="recent-item" role="listitem">
+              <a href="#" class="recent-link">
+                <span
+                  class="recent-dot"
+                  data-color="#f59e0b"
+                  style="--dot-color: #f59e0b"
+                  aria-hidden="true"
+                ></span>
+                <span class="recent-title">Brand strategy for AI startup</span>
+                <time class="recent-time" datetime="2026-06-29">2d</time>
+              </a>
+            </li>
+          </ul>
+          <button type="button" class="view-all-btn">
+            View all conversations
+          </button>
+        </nav>
+        <footer class="sidebar-footer">
+          <div class="usage-meter">
+            <div class="usage-header">
+              <span class="usage-label">Monthly Credits</span>
+              <span class="usage-value" aria-live="polite">68%</span>
+            </div>
+            <div
+              class="usage-bar"
+              role="progressbar"
+              aria-valuenow="68"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Monthly credit usage: 68%"
+            >
+              <div class="usage-fill" style="--fill: 68%"></div>
+            </div>
+            <span class="usage-sublabel">3,200 / 5,000 tokens used</span>
+          </div>
+        </footer>
+      </aside>
+      <main class="main-content">
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Open sidebar menu"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </button>
+            <div
+              class="status-capsule"
+              role="status"
+              aria-label="NEXORA AI is online"
+            >
+              <div class="status-pulse-ring" aria-hidden="true"></div>
+              <div class="status-dot online" aria-hidden="true"></div>
+              <span class="status-text">NEXORA is online</span>
+            </div>
+          </div>
+          <div class="header-center">
+            <button
+              type="button"
+              class="model-selector"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Selected model: Nexora Ultra 3.1. Click to change."
+            >
+              <span class="model-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 1L14 4.5V11.5L8 15L2 11.5V4.5L8 1Z"
+                    stroke="url(#grad-model)"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </span>
+              <span class="model-name">Nexora Ultra 3.1</span>
+              <svg
+                class="model-chevron"
+                viewBox="0 0 12 12"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M3 5L6 8L9 5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="header-right">
+            <div class="header-badges" aria-label="Active features">
+              <div
+                class="badge badge-internet"
+                aria-label="Live web search enabled"
+              >
+                <span class="badge-glow-dot" aria-hidden="true"></span>
+                <svg
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle
+                    cx="7"
+                    cy="7"
+                    r="5.5"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M7 1.5C7 1.5 5 4 5 7C5 10 7 12.5 7 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M7 1.5C7 1.5 9 4 9 7C9 10 7 12.5 7 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M1.5 7H12.5"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                  />
+                </svg>
+                <span>Live Web</span>
+              </div>
+              <div class="badge badge-memory" aria-label="Memory is on">
+                <span class="badge-glow-dot" aria-hidden="true"></span>
+                <svg
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M7 1C4.24 1 2 3.24 2 6C2 7.85 3.05 9.45 4.6 10.3L4.3 13H7H9.7L9.4 10.3C10.95 9.45 12 7.85 12 6C12 3.24 9.76 1 7 1Z"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                  />
+                </svg>
+                <span>Memory On</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="profile-btn"
+              aria-label="User profile for Alex Jordan"
+              aria-haspopup="menu"
+            >
+              <div class="profile-avatar">
+                <div class="avatar-inner">
+                  <span aria-hidden="true">AJ</span>
+                </div>
+                <div class="avatar-ring" aria-hidden="true"></div>
+              </div>
+              <div class="profile-info">
+                <span class="profile-name">Alex Jordan</span>
+                <span class="profile-tier">Pro Plan</span>
+              </div>
+            </button>
+          </div>
+        </header>
+        <div
+          class="content-scroll"
+          id="contentScroll"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="Conversation"
+          aria-atomic="false"
+        >
+          <section
+            class="hero-welcome"
+            id="heroWelcome"
+            aria-labelledby="hero-title"
+          >
+            <div class="hero-greeting">
+              <div class="greeting-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+
+                <span>Friday, July 2026 · Clear skies in San Francisco</span>
+              </div>
+              <!--
+              -->
+              <h1 class="hero-title" id="hero-title">
+                <span class="title-word title-word-1">Welcome</span>
+                <span class="title-word title-word-2">Back,</span>
+                <span class="title-name">Alex.</span>
+              </h1>
+              <p class="hero-subtitle">
+                Your intelligence layer is ready. What would you like to explore
+                today?
+              </p>
+            </div>
+            <div class="stat-row" role="list" aria-label="Your statistics">
+              <figure class="stat-card" role="listitem">
+                <div class="stat-icon stat-icon--blue" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2L12.5 7.5H18L13.5 11L15 17L10 13.5L5 17L6.5 11L2 7.5H7.5L10 2Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span
+                    class="stat-value counter"
+                    data-target="247"
+                    aria-label="247 conversations"
+                    >0</span
+                  >
+                  <figcaption class="stat-label">Conversations</figcaption>
+                </div>
+                <div class="stat-trend up" aria-label="Trending up 12 percent">
+                  ↑ 12%
+                </div>
+              </figure>
+
+              <figure class="stat-card" role="listitem">
+                <div class="stat-icon stat-icon--purple" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M10 6V10L13 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span
+                    class="stat-value counter"
+                    data-target="1842"
+                    aria-label="1842 hours saved"
+                    >0</span
+                  >
+                  <figcaption class="stat-label">Hours Saved</figcaption>
+                </div>
+                <div class="stat-trend up" aria-label="Trending up 8 percent">
+                  ↑ 8%
+                </div>
+              </figure>
+              <figure class="stat-card" role="listitem">
+                <div class="stat-icon stat-icon--cyan" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="12"
+                      height="9"
+                      rx="1"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M2 16H18"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M8 13V16M12 13V16"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span
+                    class="stat-value counter"
+                    data-target="53"
+                    aria-label="53 projects completed"
+                    >0</span
+                  >
+                  <figcaption class="stat-label">Projects Built</figcaption>
+                </div>
+                <div class="stat-trend up" aria-label="3 new projects">
+                  ↑ 3 new
+                </div>
+              </figure>
+
+              <figure class="stat-card" role="listitem">
+                <div class="stat-icon stat-icon--green" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M17 7L10 14L7 11L3 15"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span class="stat-value" aria-label="99.9 percent uptime"
+                    >99.9<span class="stat-value-unit">%</span></span
+                  >
+                  <figcaption class="stat-label">Uptime</figcaption>
+                </div>
+                <div
+                  class="stat-trend neutral"
+                  aria-label="All systems operational"
+                >
+                  All systems go
+                </div>
+              </figure>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-header">
+              <span class="section-eyebrow" aria-hidden="true"
+                >QUICK ACTIONS</span
+              >
+            </div>
+            <div
+              class="quick-actions-grid"
+              role="list"
+              aria-label="Quick action shortcuts"
+            >
+              <button
+                type="button"
+                class="action-card action-code"
+                data-action="code"
+                role="listitem"
+              >
+                <div class="action-card-glow" aria-hidden="true"></div>
+                <div class="action-icon-wrap" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M16 18L22 12L16 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M8 6L2 12L8 18"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="action-content">
+                  <span class="action-title">Write Code</span>
+                  <p>
+                    Generate, debug, or explain any codebase across 40+
+                    languages
+                  </p>
+                </div>
+                <span class="action-arrow" aria-hidden="true">→</span>
+                <span class="action-tag">Popular</span>
+              </button>
+
+              <button
+                type="button"
+                class="action-card action-search"
+                data-action="search"
+                role="listitem"
+              >
+                <div class="action-card-glow" aria-hidden="true"></div>
+                <div class="action-icon-wrap" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle
+                      cx="11"
+                      cy="11"
+                      r="7"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M21 21L16.5 16.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M8 11H14M11 8V14"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="action-content">
+                  <span class="action-title">Deep Search</span>
+                  <p>
+                    Real-time web research with source synthesis and fact
+                    checking
+                  </p>
+                </div>
+                <span class="action-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                class="action-card action-images"
+                data-action="images"
+                role="listitem"
+              >
+                <div class="action-card-glow" aria-hidden="true"></div>
+                <div class="action-icon-wrap" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="3"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle
+                      cx="8.5"
+                      cy="8.5"
+                      r="1.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M21 15L16 10L9 17"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="action-content">
+                  <span class="action-title">Vision &amp; Images</span>
+                  <p>Analyze, generate, and transform images with AI vision</p>
+                </div>
+                <span class="action-arrow" aria-hidden="true">→</span>
+                <span class="action-tag">New</span>
+              </button>
+              <button
+                type="button"
+                class="action-card action-documents"
+                data-action="documents"
+                role="listitem"
+              >
+                <div class="action-card-glow" aria-hidden="true"></div>
+                <div class="action-icon-wrap" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M14 2V8H20"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M8 13H16M8 17H13"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="action-content">
+                  <span class="action-title">Documents</span>
+                  <p>
+                    Upload PDFs, docs, spreadsheets — ask anything about them
+                  </p>
+                </div>
+                <span class="action-arrow" aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                class="action-card action-brainstorm"
+                data-action="brainstorm"
+                role="listitem"
+              >
+                <div class="action-card-glow" aria-hidden="true"></div>
+                <div class="action-icon-wrap" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M12 2C8.69 2 6 4.69 6 8C6 10.5 7.4 12.7 9.5 13.9L9 20H12H15L14.5 13.9C16.6 12.7 18 10.5 18 8C18 4.69 15.31 2 12 2Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9 20H15"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="action-content">
+                  <span class="action-title">Brainstorm</span>
+                  <p>
+                    Explore ideas, frameworks, strategies with your AI thought
+                    partner
+                  </p>
+                </div>
+                <span class="action-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="scroll-hint" aria-hidden="true">
+              <span>— or start typing below —</span>
+            </div>
+          </section>
+          <section class="chat-area" id="chatBox" aria-label="Chat messages">
+            <article
+              class="message-group message-ai"
+              data-message-id="demo-001"
+              data-role="assistant"
+            >
+              <div class="message-avatar ai-avatar" aria-hidden="true">
+                <div class="ai-avatar-inner">
+                  <div class="ai-avatar-ring"></div>
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#icon-ai-avatar" />
+                  </svg>
+                </div>
+              </div>
+              <div class="message-content-wrap">
+                <div class="message-meta">
+                  <span class="message-sender">NEXORA AI</span>
+                  <span class="message-model-tag">Ultra 3.1</span>
+                  <time class="message-time" datetime="2026-07-01T10:42"
+                    >10:42 AM</time
+                  >
+                </div>
+                <div class="message-bubble ai-bubble">
+                  <p>
+                    Hello! I've analysed your recent activity and pre-loaded
+                    context from your three active projects. Here's a quick
+                    overview:
+                  </p>
+                  <div class="inline-cards">
+                    <div class="inline-card">
+                      <span
+                        class="inline-card-icon"
+                        style="color: #3b82f6"
+                        aria-hidden="true"
+                        >⬡</span
+                      >
+                      <div>
+                        <strong>Project Helix</strong>
+                        <span
+                          >2 pending code reviews detected in your GitHub</span
+                        >
+                      </div>
+                    </div>
+                    <div class="inline-card">
+                      <span
+                        class="inline-card-icon"
+                        style="color: #8b5cf6"
+                        aria-hidden="true"
+                        >◈</span
+                      >
+                      <div>
+                        <strong>Pitch Deck</strong>
+                        <span
+                          >Slide 7 needs updated market data (2026
+                          figures)</span
+                        >
+                      </div>
+                    </div>
+                    <div class="inline-card">
+                      <span
+                        class="inline-card-icon"
+                        style="color: #22d3ee"
+                        aria-hidden="true"
+                        >◎</span
+                      >
+                      <div>
+                        <strong>Research Paper</strong>
+                        <span>3 new citations found matching your topic</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p>What would you like to tackle first?</p>
+                </div>
+                <div
+                  class="message-actions"
+                  role="toolbar"
+                  aria-label="Message actions"
+                >
+                  <button
+                    type="button"
+                    class="msg-action-btn"
+                    aria-label="Copy message"
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-copy" />
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="msg-action-btn"
+                    aria-label="Regenerate response"
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-regenerate" />
+                    </svg>
+                    <span>Regenerate</span>
+                  </button>
+                  <div
+                    class="msg-reaction-group"
+                    role="group"
+                    aria-label="Rate this response"
+                  >
+                    <button
+                      type="button"
+                      class="msg-reaction-btn"
+                      aria-label="Thumbs up — good response"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M8 2L9.8 6H14L10.6 8.6L11.9 13L8 10.5L4.1 13L5.4 8.6L2 6H6.2L8 2Z"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="msg-reaction-btn"
+                      aria-label="Thumbs down — poor response"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M3 3H11V10L7 14L6 13L8.5 10H3V3Z"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M11 3H13V10H11"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="message-group message-user"
+              data-message-id="demo-002"
+              data-role="user"
+            >
+              <div class="message-content-wrap">
+                <div class="message-meta">
+                  <time class="message-time" datetime="2026-07-01T10:43"
+                    >10:43 AM</time
+                  >
+                  <span class="message-sender">You</span>
+                </div>
+                <div class="message-bubble user-bubble">
+                  <p>
+                    Let's start with Project Helix. Can you show me a summary of
+                    the two code review issues and suggest how to fix them?
+                  </p>
+                </div>
+              </div>
+              <div class="message-avatar user-avatar" aria-hidden="true">
+                <span>AJ</span>
+              </div>
+            </article>
+            <article
+              class="message-group message-ai"
+              data-message-id="demo-003"
+              data-role="assistant"
+            >
+              <div class="message-avatar ai-avatar" aria-hidden="true">
+                <div class="ai-avatar-inner">
+                  <div class="ai-avatar-ring"></div>
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#icon-ai-avatar" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="message-content-wrap">
+                <div class="message-meta">
+                  <span class="message-sender">NEXORA AI</span>
+                  <span class="message-model-tag">Ultra 3.1</span>
+                  <time class="message-time" datetime="2026-07-01T10:43"
+                    >10:43 AM</time
+                  >
+                </div>
+
+                <div class="message-bubble ai-bubble">
+                  <p>
+                    Here are the two open issues from your
+                    <strong>Project Helix</strong>
+                    repository. I've analysed both and prepared fix suggestions:
+                  </p>
+                  <article class="issue-card">
+                    <header class="issue-header">
+                      <span class="issue-badge critical">Critical</span>
+                      <span class="issue-title"
+                        >#142 — Memory leak in WebSocket handler</span
+                      >
+                      <code class="issue-file">server/ws.ts</code>
+                    </header>
+                    <p class="issue-desc">
+                      The WebSocket connection is not being cleaned up when the
+                      client disconnects, causing listener accumulation over
+                      time.
+                    </p>
+                    <figure class="code-block">
+                      <figcaption class="code-header">
+                        <span class="code-lang">TypeScript</span>
+                        <div class="code-copy-wrap">
+                          <button
+                            type="button"
+                            class="code-copy-btn"
+                            aria-label="Copy TypeScript code for issue 142"
+                          >
+                            <svg
+                              viewBox="0 0 14 14"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <use href="#icon-copy-sm" />
+                            </svg>
+                            Copy
+                          </button>
+                          <span
+                            class="code-copy-announce"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                          ></span>
+                        </div>
+                      </figcaption>
+                      <pre
+                        class="code-content"
+                      ><code><span class="c-comment">// ❌ Before (leaking listeners)</span>
+                        <span class="c-kw">wss</span>.<span class="c-fn">on</span>(<span class="c-str">'connection'</span>, (ws) <span class="c-op">=&gt;</span> {
+                          ws.<span class="c-fn">on</span>(<span class="c-str">'message'</span>, handleMessage);
+                        });
+
+                        <span class="c-comment">// ✅ After (cleaned up properly)</span>
+                        <span class="c-kw">wss</span>.<span class="c-fn">on</span>(<span class="c-str">'connection'</span>, (ws) <span class="c-op">=&gt;</span> {
+                          ws.<span class="c-fn">on</span>(<span class="c-str">'message'</span>, handleMessage);
+                          ws.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () <span class="c-op">=&gt;</span> {
+                            ws.<span class="c-fn">removeAllListeners</span>();
+                          });
+                        });</code></pre>
+                    </figure>
+                  </article>
+
+                  <article class="issue-card">
+                    <header class="issue-header">
+                      <span class="issue-badge warning">Warning</span>
+                      <span class="issue-title"
+                        >#139 — Unhandled promise rejection in auth flow</span
+                      >
+                      <code class="issue-file">api/auth.ts</code>
+                    </header>
+                    <p class="issue-desc">
+                      The token refresh function lacks error handling, causing
+                      silent failures and session timeouts that users see as
+                      random logouts.
+                    </p>
+                    <figure class="code-block">
+                      <figcaption class="code-header">
+                        <span class="code-lang">TypeScript</span>
+                        <div class="code-copy-wrap">
+                          <button
+                            type="button"
+                            class="code-copy-btn"
+                            aria-label="Copy TypeScript code for issue 139"
+                          >
+                            <svg
+                              viewBox="0 0 14 14"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <use href="#icon-copy-sm" />
+                            </svg>
+                            Copy
+                          </button>
+                          <span
+                            class="code-copy-announce"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                          ></span>
+                        </div>
+                      </figcaption>
+                      <pre
+                        class="code-content"
+                      ><code><span class="c-comment">// ❌ Before</span>
+                        <span class="c-kw">async function</span> <span class="c-fn">refreshToken</span>(token: <span class="c-type">string</span>) {
+                        <span class="c-kw">const</span> data <span class="c-op">=</span> <span class="c-kw">await</span> <span class="c-fn">fetchNewToken</span>(token);
+                        <span class="c-kw">return</span> data;
+                        }
+
+                        <span class="c-comment">// ✅ After</span>
+                        <span class="c-kw">async function</span> <span class="c-fn">refreshToken</span>(token: <span class="c-type">string</span>) {
+                        <span class="c-kw">try</span> {
+                            <span class="c-kw">const</span> data <span class="c-op">=</span> <span class="c-kw">await</span> <span class="c-fn">fetchNewToken</span>(token);
+                            <span class="c-kw">return</span> { ok: <span class="c-bool">true</span>, data };
+                        } <span class="c-kw">catch</span> (err) {
+                            <span class="c-fn">logger</span>.<span class="c-fn">error</span>(<span class="c-str">'Token refresh failed'</span>, err);
+                            <span class="c-kw">return</span> { ok: <span class="c-bool">false</span>, error: err };
+                        }
+                        }</code></pre>
+                    </figure>
+                  </article>
+                  <p>
+                    Both fixes are minimal and backwards-compatible. Want me to
+                    open a pull request with these changes directly to your
+                    repository?
+                  </p>
+                </div>
+                <div
+                  class="message-actions"
+                  role="toolbar"
+                  aria-label="Message actions"
+                >
+                  <button
+                    type="button"
+                    class="msg-action-btn"
+                    aria-label="Copy message"
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-copy" />
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="msg-action-btn"
+                    aria-label="Regenerate response"
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#icon-regenerate" />
+                    </svg>
+                    <span>Regenerate</span>
+                  </button>
+                  <div
+                    class="msg-reaction-group"
+                    role="group"
+                    aria-label="Rate this response"
+                  >
+                    <button
+                      type="button"
+                      class="msg-reaction-btn active"
+                      aria-label="Thumbs up — good response"
+                      aria-pressed="true"
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M8 2L9.8 6H14L10.6 8.6L11.9 13L8 10.5L4.1 13L5.4 8.6L2 6H6.2L8 2Z"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="msg-reaction-btn"
+                      aria-label="Thumbs down — poor response"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M3 3H11V10L7 14L6 13L8.5 10H3V3Z"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M11 3H13V10H11"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <div
+              class="message-group message-ai typing-message"
+              id="typingIndicator"
+              role="status"
+              aria-live="polite"
+              aria-label="NEXORA AI is thinking"
+              aria-atomic="true"
+            >
+              <div class="message-avatar ai-avatar" aria-hidden="true">
+                <div class="ai-avatar-inner">
+                  <div class="ai-avatar-ring"></div>
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#icon-ai-avatar" />
+                  </svg>
+                </div>
+              </div>
+              <div class="message-content-wrap">
+                <div class="message-bubble ai-bubble typing-bubble">
+                  <div class="typing-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="typing-label">NEXORA is thinking…</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <form class="input-zone" id="chatForm" aria-label="Message input">
+          <div class="input-toolbar">
+            <div class="toolbar-left">
+              <button
+                type="button"
+                class="toolbar-btn"
+                aria-label="Attach a file"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M16 9L9 16C7.3 17.7 4.7 17.7 3 16C1.3 14.3 1.3 11.7 3 10L10 3C11.1 1.9 12.9 1.9 14 3C15.1 4.1 15.1 5.9 14 7L7 14C6.4 14.6 5.6 14.6 5 14C4.4 13.4 4.4 12.6 5 12L11 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="toolbar-btn-label">Attach</span>
+              </button>
+
+              <button
+                type="button"
+                class="toolbar-btn"
+                aria-label="Insert emoji"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M7 11.5C7.5 13 8.7 14 10 14C11.3 14 12.5 13 13 11.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="7.5" cy="8.5" r="1" fill="currentColor" />
+                  <circle cx="12.5" cy="8.5" r="1" fill="currentColor" />
+                </svg>
+                <span class="toolbar-btn-label">Emoji</span>
+              </button>
+              <button
+                type="button"
+                class="toolbar-btn toolbar-btn-active"
+                id="webSearchToggle"
+                aria-label="Toggle web search"
+                aria-pressed="true"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle
+                    cx="9"
+                    cy="9"
+                    r="5.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M16 16L13 13"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="toolbar-btn-label">Web</span>
+              </button>
+            </div>
+            <div class="toolbar-right">
+              <div
+                class="char-count"
+                id="charCount"
+                aria-live="polite"
+                aria-label="Character count"
+              >
+                0 / 4000
+              </div>
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-field-wrap">
+              <textarea
+                class="main-input"
+                id="mainInput"
+                name="message"
+                placeholder="Ask NEXORA anything… (⌘↵ to send)"
+                rows="1"
+                aria-label="Message input"
+                aria-describedby="inputDisclaimer"
+                autocomplete="off"
+                spellcheck="true"
+                enterkeyhint="send"
+                maxlength="4000"
+              ></textarea>
+            </div>
+
+            <button
+              type="button"
+              class="voice-btn"
+              aria-label="Start voice input"
+            >
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect
+                  x="7"
+                  y="2"
+                  width="6"
+                  height="10"
+                  rx="3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M4 10C4 13.3 6.7 16 10 16M16 10C16 13.3 13.3 16 10 16M10 16V19"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="submit"
+              class="send-btn"
+              id="sendBtn"
+              aria-label="Send message"
+            >
+              <svg
+                class="send-icon"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M17 10L3 10M17 10L11 4M17 10L11 16"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="send-ring" aria-hidden="true"></div>
+            </button>
+          </div>
+
+          <div class="input-footer">
+            <span class="input-disclaimer" id="inputDisclaimer">
+              NEXORA can make mistakes. Verify important information.
+            </span>
+            <div class="input-shortcuts" aria-label="Keyboard shortcuts">
+              <kbd aria-label="Command K for commands">⌘K</kbd>
+              <span aria-hidden="true"> for commands · </span>
+              <kbd aria-label="Command Enter to send">⌘↵</kbd>
+              <span aria-hidden="true"> to send</span>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+    <div
+      class="loading-overlay"
+      id="loadingOverlay"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading NEXORA AI"
+      aria-atomic="true"
+    >
+      <div class="loading-content">
+        <div class="loading-logo">
+          <svg
+            viewBox="0 0 60 60"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M30 3L54 16.5V43.5L30 57L6 43.5V16.5L30 3Z"
+              stroke="url(#grad-load)"
+              stroke-width="1.5"
+              fill="none"
+            />
+          </svg>
+        </div>
+        <div class="loading-text">
+          <span class="loading-brand">NEXORA AI</span>
+          <span class="loading-status" id="loadingStatus"
+            >Initialising intelligence layer…</span
+          >
+        </div>
+        <div class="loading-bar-wrap">
+          <div
+            class="loading-bar"
+            id="loadingBar"
+            role="progressbar"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label="Loading progress"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
