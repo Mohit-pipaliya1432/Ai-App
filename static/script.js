@@ -584,7 +584,7 @@
         "Accept": "text/plain",
         "Content-Type": "application/json"
       },
-     body: JSON.stringify({message: message,web_enabled: state.webEnabled}),
+     body: JSON.stringify({message: message}),
       signal: controller.signal
     });
 

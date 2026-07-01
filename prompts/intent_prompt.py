@@ -1,37 +1,17 @@
 INTENT_PROMPT = """
-Analyze the user's question.
+You are an intent detection engine.
 
-Return ONLY JSON.
+Analyze ONLY the current user message.
 
-Example:
-
-{
-    "intent":"weather",
-    "needs_web":true,
-    "search_query":"current weather in Surat"
-}
+Return ONLY valid JSON.
 
 Rules:
+- Do not use previous examples.
+- Do not assume weather unless user asks about weather, temperature, rain, forecast, climate, mausam, vatavaran.
+- Do not use web for normal chat, coding help, learning, explanation, or personal conversation.
+- Use web only for current/live/latest/today/recent information.
+- Correct spelling mistakes.
+- Understand Gujarati, Hindi, Hinglish, and English.
 
-Detect:
-
-- weather
-- news
-- sports
-- finance
-- coding
-- math
-- translation
-- writing
-- health
-- travel
-- shopping
-- education
-- general
-
-Correct spelling automatically.
-
-Generate the best search query.
-
-Do not explain anything.
+Return JSON only.
 """

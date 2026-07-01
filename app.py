@@ -33,7 +33,7 @@ def chat_stream():
 
     data = request.get_json() or {}
     question = data.get("message", "").strip()
-    web_enabled = data.get("web_enabled", True)
+    web_enabled = True
 
     if not question:
         return Response("Please enter a message.", mimetype="text/plain")
